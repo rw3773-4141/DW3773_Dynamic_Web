@@ -1,0 +1,22 @@
+{
+  "restaurants": [
+    {
+      "name": "789",
+      "area": "Queens",
+      "visited": false,
+      "id": 3
+    },
+    {
+      "name": "123",
+      "area": "Brooklyn",
+      "visited": false,
+      "id": 4,
+      "shortlisted": true,
+      "address": "99 steet",
+      "dishToTry": [
+        "egg"
+      ],
+      "review": "good"
+    }
+  ]
+}

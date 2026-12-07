@@ -1,0 +1,131 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  --navy: #102d4d;
+  --blue: #174b86;
+  --light-blue: #edf4fc;
+  --line: #b7c9dc;
+  --taxi: #ffc83d;
+  color: var(--navy);
+  background-color: white;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('/nyc-line-art-v6.png');
+  background-repeat: no-repeat;
+  background-position: center 120%;
+  background-size: 1800px auto;
+}
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+h1, h2, h3, p { margin-top: 0; }
+
+.app-shell { max-width: 980px; margin: 0 auto; padding: 32px 24px 56px; }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 28px 30px; border-radius: 10px; border-bottom: 5px solid var(--taxi); background-color: var(--navy); color: white; }
+.hero-copy { flex: 1; }
+h1 { margin-bottom: 12px; font-size: 60px; line-height: 1; }
+.intro { max-width: 520px; margin-bottom: 0; line-height: 1.5; }
+.hero-stats { display: flex; width: 260px; padding: 16px 0; border: 1px solid #6380a0; border-radius: 8px; background-color: #1b3c5e; }
+.hero-stats div { display: flex; flex-direction: column; align-items: center; width: 50%; }
+.hero-stats div + div { border-left: 1px solid #6380a0; }
+.hero-stats strong { font-size: 28px; line-height: 1; color: var(--taxi); }
+.hero-stats span { margin-top: 5px; font-size: 13px; }
+
+.panel { margin-top: 18px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 8px; background-color: rgba(255, 255, 255, 0.98); }
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+h2 { margin-bottom: 0; font-size: 26px; }
+.total-count { font-size: 13px; }
+
+.restaurant-form { display: flex; align-items: flex-end; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: bold; }
+.name-field { flex: 2; }
+.area-field { flex: 1; }
+.field input, .field select, .field textarea, .area-filter select { width: 100%; padding: 10px 12px; border: 1px solid #829bb6; border-radius: 5px; background-color: white; color: var(--navy); }
+.field input, .field select { height: 44px; }
+.primary-button, .today-button, .dish-save { min-height: 44px; padding: 10px 14px; border: 1px solid var(--navy); border-radius: 5px; font-weight: bold; }
+.primary-button, .today-button { background-color: var(--taxi); color: var(--navy); }
+.primary-button:hover:not(:disabled), .today-button:hover:not(:disabled) { background-color: #ffdd72; }
+
+.filters { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding-bottom: 16px; }
+.status-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.status-filters button { height: 40px; padding: 8px 15px; border: 1px solid #829bb6; border-radius: 5px; background-color: white; color: var(--navy); font-size: 13px; font-weight: bold; }
+.status-filters .selected-filter { border-color: var(--blue); background-color: var(--blue); color: white; }
+.area-filter { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: bold; }
+.area-filter select { min-width: 170px; height: 40px; padding: 7px 10px; }
+
+.restaurant-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.restaurant-card { padding: 18px; border: 1px solid var(--line); border-radius: 7px; background-color: #f8fafd; }
+.restaurant-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.restaurant-info { min-width: 0; }
+.area-badge { display: inline-block; padding: 5px 9px; border-radius: 4px; background-color: var(--light-blue); color: var(--blue); font-size: 12px; font-weight: bold; text-transform: uppercase; }
+h3 { margin: 10px 0; font-size: 22px; overflow-wrap: anywhere; }
+h3 a { text-underline-offset: 3px; }
+.restaurant-address { margin: 0 0 10px; font-size: 14px; overflow-wrap: anywhere; }
+.visit-label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.visit-label input { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); }
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+.text-button { padding: 7px 2px; border: 0; background-color: transparent; color: var(--blue); font-size: 13px; font-weight: bold; text-decoration: underline; }
+.delete-button { font-weight: normal; }
+.edit-actions { display: flex; align-items: center; gap: 10px; }
+.today-button { flex-shrink: 0; font-size: 14px; }
+.today-button.in-today-list { border-color: var(--blue); background-color: var(--light-blue); color: var(--blue); }
+.today-button.in-today-list:hover:not(:disabled) { background-color: #dceafb; }
+.dishes { max-width: 480px; margin-top: 16px; }
+.dishes-title { margin: 0 0 8px; font-size: 15px; font-weight: bold; }
+.dish-list { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
+.dish-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 10px; border-radius: 4px; background: var(--light-blue); }
+.dish-list span { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+.no-dishes { margin: 0 0 10px; font-size: 14px; }
+.dish-form { display: flex; align-items: flex-end; gap: 10px; }
+.dish-form .field { flex: 1; min-width: 0; }
+.dish-save { border-color: var(--blue); background-color: var(--blue); color: white; font-size: 14px; }
+.dish-save:hover:not(:disabled) { background-color: var(--navy); }
+
+.list-switcher { margin: 18px 0; padding: 12px 18px 0; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.list-switcher p { margin: 0; color: var(--blue); font-size: 12px; font-weight: bold; }
+.list-tabs { display: flex; gap: 16px; }
+.list-tabs a { display: block; padding: 12px 14px 10px; border-bottom: 4px solid transparent; color: var(--blue); font-weight: bold; text-decoration: none; }
+.list-tabs a:hover { background: var(--light-blue); }
+.list-tabs a[aria-current='page'] { border-color: var(--taxi); color: var(--navy); }
+
+.back-link { display: inline-block; margin-bottom: 16px; color: var(--blue); font-size: 14px; font-weight: bold; }
+.details-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.details-heading > div { min-width: 0; }
+.details-heading h2 { overflow-wrap: anywhere; }
+.details-heading p { margin: 8px 0 22px; font-size: 14px; }
+.details-read { display: flex; flex-direction: column; gap: 20px; }
+.details-read h3 { margin: 0 0 8px; font-size: 15px; }
+.details-read p { margin-bottom: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.details-read .dishes { margin-top: 0; }
+.details-read .dishes-title { margin-bottom: 8px; }
+.details-read .dish-list { margin-bottom: 0; }
+.details-form { display: flex; flex-direction: column; align-items: stretch; gap: 16px; max-width: 560px; }
+.details-actions { margin-top: 18px; }
+
+.state-message { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 5px; background-color: var(--light-blue); line-height: 1.5; }
+.error-message { border-color: #ab5450; background-color: #fff4f1; color: #78312c; }
+
+@media (max-width: 700px) {
+  body { background-position: center 125%; background-size: 2200px auto; }
+  .app-shell { padding: 16px 14px 38px; }
+  .hero { flex-direction: column; align-items: stretch; gap: 18px; padding: 22px 20px; }
+  h1 { font-size: 46px; }
+  .hero-stats { width: 100%; }
+  .panel { padding: 22px 20px; }
+  .restaurant-form { flex-direction: column; align-items: stretch; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .area-filter { justify-content: space-between; }
+  .area-filter select { max-width: 220px; }
+  .restaurant-card-top { flex-wrap: wrap; }
+}
+
+@media (max-width: 390px) {
+  .panel { padding: 20px 16px; }
+  .list-title-row { flex-wrap: wrap; gap: 8px; }
+  .area-filter select { min-width: 0; }
+}
