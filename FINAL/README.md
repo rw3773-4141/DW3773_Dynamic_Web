@@ -1,17 +1,45 @@
 # Places to Eat
 
-This final project builds on my midterm restaurant list. Use the tabs at the top to switch between **My List** and **Today’s List**. Both lists show each restaurant's address and saved dishes. Click a restaurant's name to read its details, then choose **Edit** to make changes. **Back to My List** takes you to the full list.
+Places to Eat is for people who save NYC restaurant recommendations and want to decide where to eat when they’re already in a neighborhood. My midterm let me save places by borough and mark them visited. In this version I can also make a list for today, save several dishes for each restaurant, and open its address and review.
 
 ## Presentation
 
-[Final presentation (Google Slides)](https://docs.google.com/presentation/d/13UgamwmRnHUPK6aTSxRcU_m5XbxIX86XevXKb05_96s/edit?slide=id.h5d7eb4c7974ab8a2_4_31#slide=id.h5d7eb4c7974ab8a2_4_31)
+- [Google Slides](https://docs.google.com/presentation/d/13UgamwmRnHUPK6aTSxRcU_m5XbxIX86XevXKb05_96s/edit)
+- [PowerPoint file](./Places%20to%20Eat%20-%20Dynamic%20Web%20Final.pptx)
 
 ## Run locally
 
-From `FINAL`, run `npm install`. Run `npm run server` and `npm run dev` in two terminals from the same folder. Open the URL printed by Vite. The app uses port 3001 for its own copy of `db.json`.
+From the repository root, install the dependencies and start json-server in the first terminal.
 
-## Course concepts
+```sh
+cd FINAL
+npm install
+npm run server
+```
 
-- `BrowserRouter`, `Routes`, `Route`, and `Link` give the two lists and restaurant details their own URLs.
-- The Redux store lets different pages read the same restaurants. Form inputs and filters stay in local React state.
-- Async thunks load and save restaurants. A request disables the controls for that restaurant until it finishes. If a save fails, the app shows an error so the user can retry.
+In a second terminal, start Vite.
+
+```sh
+cd FINAL
+npm run dev
+```
+
+Open the URL Vite prints. The API runs on port 3001 and saves changes in `FINAL/db.json`.
+
+## Three techniques from class
+
+- **Redux Toolkit** keeps saved restaurants in one store. My List and Today’s List use `useSelector` to read those records, and the controls dispatch actions when I update a restaurant.
+- **`createAsyncThunk`** handles loading and saving data with json-server. While a change is pending, only the affected restaurant is busy. When the server responds, the slice replaces that restaurant with the saved record. A failed request clears the pending state.
+- **`rejectWithValue`** passes a message such as “Could not save this change. Please try again.” to the page when a request fails.
+
+## Why I used one restaurant slice
+
+My List and Today’s List are two views of the same restaurants. Today’s List filters those records using the flag I set on each card. After I add a dish or change an address, both views read the updated restaurant. I use local state for inputs I’m still typing and for the current filters, since those values belong to the current screen. I calculate “to try” from the total and visited counts so it updates with the records.
+
+## What broke
+
+Opening a restaurant originally took me straight into the edit form. It was hard to use that screen just to read a review. I split the read view and edit form. The page now shows the address, dishes, and review first, with a separate **Edit** button and a **Back to My List** link.
+
+## With another week
+
+I’d add a borough filter to Today’s List so I can narrow it down again if I save options in more than one part of the city.
