@@ -1,6 +1,6 @@
 # Places to Eat
 
-Places to Eat is for people who save NYC restaurant recommendations and want to decide where to eat when they’re already in a neighborhood. My midterm let me save places by borough and mark them visited. In this version I can also make a list for today, save several dishes for each restaurant, and open its address and review.
+Places to Eat is for people who save NYC restaurant recommendations and want to decide where to eat when they’re already in a neighborhood. My midterm let me save places by area and mark them visited. In this version I can also make a list for today, save several dishes for each restaurant, and open its address and review.
 
 ## Presentation
 
@@ -42,4 +42,4 @@ Opening a restaurant originally took me straight into the edit form. It was hard
 
 ## With another week
 
-I’d add a borough filter to Today’s List so I can narrow it down again if I save options in more than one part of the city.
+I’d add a area filter to Today’s List so I can narrow it down again if I save options in more than one part of the city.
